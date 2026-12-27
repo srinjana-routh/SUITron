@@ -4,6 +4,7 @@ Utilities for loading solar images (FITS, JPG, PNG) and saving segmentation mask
 """
 
 import os
+import pathlib
 import cv2
 import numpy as np
 
