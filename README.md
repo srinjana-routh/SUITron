@@ -9,6 +9,10 @@ Given a solar image (FITS or JPG/PNG), **SUITron**:
 2. Runs Mask R-CNN instance segmentation
 3. Returns per-class binary masks for **filaments** (left-oriented, right-oriented and unidentifiable orientation)
 
+![Input GONG H-alpha image beside the SUITron detections](assets/example_output.png)
+
+*GONG Hα image from 28 September 2024 (left) and SUITron's 15 detections at a score threshold of 0.4 (right), from [example.ipynb](example.ipynb).*
+
 ---
 
 ## Quickstart (5 minutes)
@@ -16,15 +20,16 @@ Given a solar image (FITS or JPG/PNG), **SUITron**:
 ### 1. Install dependencies
 
 ```bash
-pip install torch torchvision
-pip install pyyaml==5.1
+# Clone into a lowercase folder: the folder name is the import name
+git clone https://github.com/srinjana-routh/SUITron.git suitron
+pip install -r suitron/requirements.txt
 
 # Install Detectron2 (from source — required)
 git clone https://github.com/facebookresearch/detectron2
 pip install -e detectron2/
 ```
 
-> **GPU recommended.** If you're on CPU only, set `cfg.MODEL.DEVICE = "cpu".
+> **GPU recommended.** If you're on CPU only, pass `device="cpu"` to `SUITronPredictor`.
 
 ### 2. Download the model
 
@@ -36,6 +41,8 @@ suitron/
 ```
 
 ### 3. Run on your images
+
+Run this from the directory that contains the `suitron/` folder:
 
 ```python
 from suitron import SUITronPredictor
@@ -52,7 +59,7 @@ results.save("output/")         # save masks as PNG + FITS
 ### Python API
 
 ```python
-import SUITronPredictor
+from suitron import SUITronPredictor
 
 # Load predictor
 predictor = SUITronPredictor(
@@ -76,14 +83,14 @@ print(f"Scores: {results.scores}")             # detection confidences
 results.show()
 
 # Save
-results.save("output/", fits_header=results.header)  # preserves FITS header if available
+results.save("output/")  # FITS inputs also get FITS masks, with the original header
 ```
 
 ### Batch processing
 
 ```python
 import os
-import SUITronPredictor
+from suitron import SUITronPredictor
 
 predictor = SUITronPredictor("model_final.pth")
 
@@ -117,3 +124,4 @@ If you use SUITron in your research, please cite:
   year    = {2026},
   url     = {https://github.com/srinjana-routh/SUITron}
 }
+```
